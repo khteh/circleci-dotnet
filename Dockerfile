@@ -1,8 +1,8 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0
 LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
-RUN apt update -y --fix-missing
 RUN DEBIAN_FRONTEND=noninteractive
-RUN apt install -y tzdata gnupg2 gnupg libimage-exiftool-perl software-properties-common redis-server sudo apt-transport-https git-lfs openssh-client git unzip postgresql docker-buildx
+RUN apt update -y --fix-missing
+RUN apt install -y --no-install-recommends tzdata gnupg2 gnupg libimage-exiftool-perl software-properties-common redis-server sudo apt-transport-https git-lfs openssh-client git unzip postgresql docker-buildx
 RUN rm -f /etc/localtime
 RUN ln -s /usr/share/zoneinfo/Asia/Singapore /etc/localtime
 RUN echo "Asia/Singapore" | tee /etc/timezone
