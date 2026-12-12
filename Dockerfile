@@ -3,7 +3,7 @@ LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
 RUN DEBIAN_FRONTEND=noninteractive
 RUN apt update -y --fix-missing
 RUN apt install -y --no-install-recommends tzdata gnupg2 gnupg libimage-exiftool-perl software-properties-common redis-server sudo apt-transport-https git-lfs openssh-client git unzip postgresql docker-buildx
-RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false
+RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false '*-dev'
 RUN rm -rf /var/lib/apt/lists/*
 RUN rm -f /etc/localtime
 RUN ln -s /usr/share/zoneinfo/Asia/Singapore /etc/localtime
